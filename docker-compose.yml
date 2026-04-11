@@ -12,7 +12,7 @@ services:
       - mongo-data:/data/db
 
   backend:
-    build: ./backend
+    build: ./BackEnd
     container_name: backend
     restart: always
     ports:
