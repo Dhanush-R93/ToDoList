@@ -32,7 +32,7 @@ const RegisterForm = () => {
                <input type="text" className='border px-5 py-2.5  rounded focus:outline-0'placeholder='Enter Name' onChange={handleUserDetail} name="name"/>
                <input type="text" className='border px-5 py-2.5 rounded focus:outline-0' placeholder='Enter Password' onChange={handleUserDetail} name="password"/>
                <input type="text" className='border px-5 py-2.5 rounded focus:outline-0' placeholder='Re-Enter Password' onChange={handleUserDetail} name="repassword"/>
-               <button className='px-10 py-4 bg-green-600 rounded-2xl text-white text-lg hover:cursor-pointer hover:bg-green-900' >Submit</button>
+               <button className='px-10 py-4 bg-green-700 rounded-2xl text-white text-lg hover:cursor-pointer hover:bg-green-900' >Submit</button>
             </form>
         </div>
         <div>
