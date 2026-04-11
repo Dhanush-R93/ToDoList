@@ -26,7 +26,7 @@ const LoginForm = () => {
        const handleLoginDetails=(e)=>
        {
         e.preventDefault();
-         axios.get("http://172.19.83.229:4000/login",{params:{name:user.name,password:user.password}}).
+         axios.get(`${import.meta.env.VITE_API_URL}/login`,{params:{name:user.name,password:user.password}}).
          then(res=>setIsValidLogin(res.data))
        }
   return (

@@ -11,7 +11,7 @@ const ToDoListPage = () => {
     const [UpdateDetails,setUpdateDetails]=useState({});
     useEffect(()=>
     {
-      axios.get("http://172.19.83.229:4000/getTask",{params:{name:user.name,password:user.password}})
+      axios.get(`${import.meta.env.VITE_API_URL}/getTask`,{params:{name:user.name,password:user.password}})
       .then(result=>setTask(result.data))
     },[])
     const handleAdd=(e)=>
@@ -24,7 +24,7 @@ const ToDoListPage = () => {
          task[UpdateDetails.ind]=currentTask;
          setTask(task);
          console.log(task);
-         axios.patch("http://172.19.83.229:4000/updateTask",{data:{user,list:task}})
+         axios.patch(`${import.meta.env.VITE_API_URL}/updateTask`,{data:{user,list:task}})
          .then(result=>setTask(result.data))
          .catch(err=>console.log(err)
          )
@@ -32,8 +32,11 @@ const ToDoListPage = () => {
          setBtnName("ADD");
       }
       else{
+        if(currentTask.length===0)
+          return
         setCurrentTask("");
-      axios.patch('http://172.19.83.229:4000/addTask',{data:{user,currentTask}})
+        
+      axios.patch(`${import.meta.env.VITE_API_URL}/addTask`,{data:{user,currentTask}})
       .then(result=>setTask(result.data)
       )
       .catch(err=>console.log(err)
@@ -43,7 +46,7 @@ const ToDoListPage = () => {
     const handleDelete=(e,task)=>
     {
       e.preventDefault();
-      axios.delete("http://172.19.83.229:4000/deleteTask",{data:{user,task}}).
+      axios.delete(`${import.meta.env.VITE_API_URL}/deleteTask`,{data:{user,task}}).
       then(result=>setTask(result.data))
       .catch(err=>console.log(err)
       )

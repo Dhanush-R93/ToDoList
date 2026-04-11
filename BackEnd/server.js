@@ -1,3 +1,8 @@
+const dotenv = require("dotenv");
+
+dotenv.config({
+  path: `.env.${process.env.NODE_ENV || "development"}`
+});
 const express=require("express");
 const mongoose=require("mongoose");
 const cors=require("cors");
@@ -69,5 +74,6 @@ app.patch("/updateTask",async(req,res)=>
   )
   .catch(err=>res.json(err))
 })
-app.listen(4000,"0.0.0.0",()=>{console.log("Server is Running ....");
+app.listen(process.env.PORT || 4000,"0.0.0.0",()=>{console.log("Server is Running ....");
 })
+module.exports = app;

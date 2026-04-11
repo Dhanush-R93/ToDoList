@@ -16,7 +16,7 @@ const RegisterForm = () => {
     const handleRegisterForm=(e)=>
     {
       e.preventDefault();
-      axios.post("http://172.19.83.229:4000/register",user).
+      axios.post(`${import.meta.env.VITE_API_URL}/register`,user).
       then(res=>{console.log(res.data);setResponseData(res.data)}).
       catch(err=>console.log(err)
       )
