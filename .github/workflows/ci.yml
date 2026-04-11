@@ -22,11 +22,11 @@ jobs:
         node-version: 20
 
     - name: Install backend dependencies
-      working-directory: ./backend
+      working-directory: ./BackEnd
       run: npm install
 
     - name: Build backend
-      working-directory: ./backend
+      working-directory: ./BackEnd
       run: npm run build || echo "No build step"
 
     # Frontend setup
