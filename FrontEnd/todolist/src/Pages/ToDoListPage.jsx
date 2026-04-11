@@ -90,7 +90,7 @@ const ToDoListPage = () => {
                    {task}     
                   </div>
                   <div className='flex justify-center mt-2'>
-                    <button className=' bg-green-600 rounded px-4 text-white py-1.5 cursor-pointer mr-1 hover:bg-green-800' onClick={(e)=>{handleUpdate(e,ind,task)}}>Update</button>
+                    <button className=' bg-green-500 rounded px-4 text-white py-1.5 cursor-pointer mr-1 hover:bg-green-800' onClick={(e)=>{handleUpdate(e,ind,task)}}>Update</button>
                     <button className='bg-red-500 px-2 py-1.5 rounded cursor-pointer text-white hover:bg-red-700' onClick={(e)=>{handleDelete(e,task)}}>Delete</button>
                   </div>
                 </div>
