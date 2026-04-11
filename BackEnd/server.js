@@ -74,6 +74,8 @@ app.patch("/updateTask",async(req,res)=>
   )
   .catch(err=>res.json(err))
 })
-app.listen(process.env.PORT || 4000,"0.0.0.0",()=>{console.log("Server is Running ....");
-})
+if (process.env.NODE_ENV !== "test") {
+  app.listen(4000, () => console.log("Server running"));
+}
+
 module.exports = app;

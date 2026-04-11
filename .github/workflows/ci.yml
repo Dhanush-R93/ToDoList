@@ -36,6 +36,7 @@ jobs:
         npm test
       env:
         CONNECTION_STRING: ${{ secrets.CONNECTION_STRING }}
+        NODE_ENV: test
 
     - name: Build backend
       working-directory: ./BackEnd
