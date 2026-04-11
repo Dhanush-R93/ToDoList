@@ -74,8 +74,12 @@ jobs:
         context: ./FrontEnd/todolist
         push: true
         tags: ${{ secrets.DOCKER_USERNAME }}/todo-frontend:latest
+        # --- MODIFIED: Passes GitHub Secret to Docker Build ---
+        build-args: |
+          VITE_API_URL=${{ secrets.VITE_API_URL }}
+
   deploy:
-    needs: build-and-push # Only run if the build/push succeeds
+    needs: build-and-push
     runs-on: ubuntu-latest
     steps:
       - name: Executing remote ssh commands using password
@@ -85,8 +89,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /home/ubuntu/your-app-folder
+            cd /home/ubuntu/todolist
             docker compose pull
-            docker compose up -d
-            docker image prune -f # Cleans up old, unused images to save disk space
-  
+            docker compose up -d --force-recreate
+            docker image prune -f
