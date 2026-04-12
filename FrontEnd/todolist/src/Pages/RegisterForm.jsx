@@ -24,7 +24,7 @@ const RegisterForm = () => {
   return (
     <div className='flex flex-col  items-center h-screen bg-gray-200'>
       <div className='bg-white px-28 pt-20 pb-36 rounded-2xl mt-28'>
-          <div className='mb-11 text-4xl font-bold text-green-700 tracking-wider text-center ' >
+          <div className='mb-11 text-4xl font-bold text-gray-600 tracking-wider text-center ' >
             REGISTER FORM
         </div>
         <div className='w-96'>
