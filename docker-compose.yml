@@ -31,7 +31,7 @@ services:
       - "80:5000"
     # --- ADD THIS SECTION ---
     environment:
-      - VITE_API_URL=http://13.63.126.93:4000
+      - VITE_API_URL=http://13.63.129.58:4000
     # -------------------------
     depends_on:
       - backend
